@@ -15,7 +15,7 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: allowedOrigins,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
@@ -28,6 +28,10 @@ connectDB();
 // Routes
 app.use("/api/auth", authRoute);
 app.use("/api/incidents", incidentRoutes);
+
+app.get("/", (req, res) => {
+  res.send("Incident reporting API");
+});
 const port = process.env.PORT;
 app.listen(port, () => {
   console.log(`Servr running on port ${port}`);
